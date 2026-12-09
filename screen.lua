@@ -192,6 +192,14 @@ function NorinoriScreen:onRestart()
     if self.board:clearAll() then self:_afterMove() end
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; the time comes from the board's timer, and a hint or the solution
+-- shown keeps it out of the records.
+function NorinoriScreen:solveRecord()
+    if self.board:isShowingSolution() or not self.board:isSolved() then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.board.difficulty }
+end
+
 function NorinoriScreen:isRoundOver()
     return self.board:isSolved()
 end
